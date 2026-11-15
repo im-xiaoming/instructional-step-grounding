@@ -1,0 +1,32 @@
+# secrets and local settings
+.env
+.claude/
+cookies/
+
+# generated
+.venv/
+__pycache__/
+*.pyc
+*.log
+*.tar
+*.ipynb
+logs/
+logs_pipe/
+
+# data, features and checkpoints (on HF, see README.md)
+data/
+ckpt/
+
+# third-party code cloned next to the repo
+InternVideo/
+OmniRetreiver/
+datasets/k400_feats
+datasets/omni_av_feats
+.vscode
+ckpt/*
+.vscode
+Omni-Retriever
+venv
+htstep-omni-av-best
+NUL
+*.docx
