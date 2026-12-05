@@ -1,0 +1,37 @@
+{
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "cpu_threads": 6,
+ "params_M": 136.52,
+ "GFLOPs_per_video": 41.55,
+ "vram_weights_MB": 544.4,
+ "gpu_batch1": {
+  "videos": 100,
+  "median_s": 0.091,
+  "mean_s": 0.0908
+ },
+ "vram_peak_batch1_MB": 584.2,
+ "gpu_val_batch32": {
+  "videos": 512,
+  "total_s": 14.29
+ },
+ "vram_peak_batch32_MB": 1208.2,
+ "cpu_batch1": {
+  "videos": 20,
+  "median_s": 0.2299,
+  "mean_s": 0.2293
+ },
+ "maxsim_gpu": {
+  "vectors": 42225,
+  "dim": 3584,
+  "dtype": "float16",
+  "index_MB": 288.6,
+  "ms_per_query_median": 0.484
+ },
+ "maxsim_cpu": {
+  "vectors": 42225,
+  "dim": 3584,
+  "dtype": "float32",
+  "index_MB": 577.3,
+  "ms_per_query_median": 9.576
+ }
+}

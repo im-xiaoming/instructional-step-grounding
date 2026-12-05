@@ -1,0 +1,21 @@
+{
+ "model_load_s": 18.3,
+ "vram_weights_MB": 18789.8,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "dtype": "bfloat16",
+ "val": {
+  "queries": 200,
+  "ms_median": 49.17,
+  "ms_q25": 48.78,
+  "ms_q75": 49.66,
+  "tokens_median": 17.0
+ },
+ "yc2": {
+  "queries": 200,
+  "ms_median": 48.95,
+  "ms_q25": 48.51,
+  "ms_q75": 49.28,
+  "tokens_median": 10.0
+ },
+ "vram_peak_MB": 18819.6
+}

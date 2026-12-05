@@ -1,0 +1,54 @@
+{
+ "recall tIoU 0.3": 38.4641932700604,
+ "recall tIoU 0.5": 25.798101811906815,
+ "recall tIoU 0.7": 14.374460742018982,
+ "% bước bị bỏ sót (tIoU < 0.3)": 61.5358067299396,
+ "độ phủ R6 %": 27.679374325280804,
+ "độ phủ R8 %": 98.74846828270837,
+ "K_pred / video": 5.392,
+ "K_GT / video": 7.726666666666667,
+ "video không có đoạn R6": 0,
+ "article đoán khác nhau": 266,
+ "article đoán nhiều nhất": [
+  [
+   "Make Asian Salmon Noodles / none",
+   66
+  ],
+  [
+   "Make Potstickers (Guo Tie) / none",
+   39
+  ],
+  [
+   "Cook Rosti / none",
+   37
+  ],
+  [
+   "Make Orange Chicken / none",
+   35
+  ],
+  [
+   "Make Coconut Rice / B",
+   27
+  ],
+  [
+   "Make Coconut Shrimp / A",
+   27
+  ],
+  [
+   "Cook Arepas / none",
+   26
+  ],
+  [
+   "Make Tabouli / none",
+   26
+  ],
+  [
+   "Make Roasted Red Pepper Soup / none",
+   25
+  ],
+  [
+   "Make a Monte Cristo Sandwich / none",
+   24
+  ]
+ ]
+}

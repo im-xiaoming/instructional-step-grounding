@@ -1,0 +1,7 @@
+{
+ "at": "2026-11-20 09:46:56",
+ "protocol_sha256": "1c2ea14654e74d9c8a7d76163f1ed914ad0be62a1466f2f5569530460f3ec9a8",
+ "fushion": "c7e020e uemr_htstep.final_bench: benchmark zero-shot theo configs/uemr_final.json (UEMR_CHOT_03 §4-9): annotation giả định dạng HT-Step cho HTStepDataset, dòng R0-R8 với θ / L_min / L_fill của config (L của R2 tính lại), chất lượng cắt, chấm mọi dòng x cột + pt, cặp CI, tiêu chí K1-K6; run_uniav student bỏ qua video không có đoạn; test giả lập",
+ "smoke": false,
+ "sec": 331.8
+}

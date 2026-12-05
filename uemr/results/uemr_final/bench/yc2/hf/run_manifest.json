@@ -1,0 +1,141 @@
+{
+ "runs": [
+  {
+   "started": "2026-11-15 08:45:18",
+   "stage": "pipeline + chấm",
+   "scored_this_run": true,
+   "protocol_sha256": "ed366b9b11fc6c6e08ab168a4162fe171cb941e919e00d8e365ebae98dc86cf4",
+   "flags": {
+    "FUSHION_REF": "c7e020e1f89b901bb10430b4e2bfcacbc5aa3fb1",
+    "BENCHMARKS": [
+     "yc2"
+    ],
+    "SMOKE": false,
+    "YC2_SUBSET": null,
+    "HF_OUT": "GraceFeel/uemr-bench-yc2",
+    "RUN_FEATS": true,
+    "RUN_OMNI": true,
+    "OMNI_TAGS": [
+     "best",
+     "pt"
+    ],
+    "SEED": 0
+   },
+   "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "gpu": "NVIDIA L4",
+    "gpu_GB": 22.0,
+    "fushion": "c7e020e uemr_htstep.final_bench: benchmark zero-shot theo configs/uemr_final.json (UEMR_CHOT_03 §4-9): annotation giả định dạng HT-Step cho HTStepDataset, dòng R0-R8 với θ / L_min / L_fill của config (L của R2 tính lại), chất lượng cắt, chấm mọi dòng x cột + pt, cặp CI, tiêu chí K1-K6; run_uniav student bỏ qua video không có đoạn; test giả lập",
+    "hanli": "77fc4fa Metrics of other works: official mAP@0.3/0.5/0.7, full/partial match mAP, step grounding R@1",
+    "omni_fix": "ab772eb notebook train ô 1: sh() đọc byte, giữ CR để thanh tqdm vẽ đè 1 dòng thay vì in mỗi lần nhích 1 dòng",
+    "smoke": false
+   },
+   "sec": 12303.8
+  },
+  {
+   "started": "2026-11-15 13:39:29",
+   "stage": "pipeline + chấm",
+   "scored_this_run": true,
+   "protocol_sha256": "8b00211b07859f9ef45d7d3d4435adefe173045b50dcc51435d9009bf9287b5d",
+   "flags": {
+    "FUSHION_REF": "c7e020e1f89b901bb10430b4e2bfcacbc5aa3fb1",
+    "BENCHMARKS": [
+     "yc2"
+    ],
+    "SMOKE": false,
+    "YC2_SUBSET": null,
+    "HF_OUT": "GraceFeel/uemr-bench-yc2",
+    "RUN_FEATS": false,
+    "RUN_OMNI": true,
+    "OMNI_TAGS": [
+     "best",
+     "pt"
+    ],
+    "SEED": 0,
+    "RUN_DRIVE": "/content/drive/MyDrive/omniretriever/htstep_lora/lora_bs32"
+   },
+   "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_GB": 39.5,
+    "fushion": "c7e020e uemr_htstep.final_bench: benchmark zero-shot theo configs/uemr_final.json (UEMR_CHOT_03 §4-9): annotation giả định dạng HT-Step cho HTStepDataset, dòng R0-R8 với θ / L_min / L_fill của config (L của R2 tính lại), chất lượng cắt, chấm mọi dòng x cột + pt, cặp CI, tiêu chí K1-K6; run_uniav student bỏ qua video không có đoạn; test giả lập",
+    "hanli": "77fc4fa Metrics of other works: official mAP@0.3/0.5/0.7, full/partial match mAP, step grounding R@1",
+    "omni_fix": "ab772eb notebook train ô 1: sh() đọc byte, giữ CR để thanh tqdm vẽ đè 1 dòng thay vì in mỗi lần nhích 1 dòng",
+    "smoke": false
+   },
+   "sec": 1702.4
+  },
+  {
+   "started": "2026-11-20 02:12:51",
+   "stage": "pipeline + chấm",
+   "scored_this_run": true,
+   "protocol_sha256": "1c2ea14654e74d9c8a7d76163f1ed914ad0be62a1466f2f5569530460f3ec9a8",
+   "flags": {
+    "FUSHION_REF": "c7e020e1f89b901bb10430b4e2bfcacbc5aa3fb1",
+    "BENCHMARKS": [
+     "yc2"
+    ],
+    "SMOKE": false,
+    "YC2_SUBSET": null,
+    "HF_OUT": "GraceFeel/uemr-bench-yc2",
+    "RUN_FEATS": false,
+    "RUN_OMNI": true,
+    "OMNI_TAGS": [
+     "best",
+     "pt"
+    ],
+    "SEED": 0
+   },
+   "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_GB": 39.5,
+    "fushion": "c7e020e uemr_htstep.final_bench: benchmark zero-shot theo configs/uemr_final.json (UEMR_CHOT_03 §4-9): annotation giả định dạng HT-Step cho HTStepDataset, dòng R0-R8 với θ / L_min / L_fill của config (L của R2 tính lại), chất lượng cắt, chấm mọi dòng x cột + pt, cặp CI, tiêu chí K1-K6; run_uniav student bỏ qua video không có đoạn; test giả lập",
+    "hanli": "77fc4fa Metrics of other works: official mAP@0.3/0.5/0.7, full/partial match mAP, step grounding R@1",
+    "omni_fix": "ab772eb notebook train ô 1: sh() đọc byte, giữ CR để thanh tqdm vẽ đè 1 dòng thay vì in mỗi lần nhích 1 dòng",
+    "smoke": false
+   },
+   "sec": 27295.8
+  },
+  {
+   "started": "2026-11-20 02:12:51",
+   "stage": "pipeline + chấm",
+   "scored_this_run": false,
+   "protocol_sha256": "1c2ea14654e74d9c8a7d76163f1ed914ad0be62a1466f2f5569530460f3ec9a8",
+   "flags": {
+    "FUSHION_REF": "c7e020e1f89b901bb10430b4e2bfcacbc5aa3fb1",
+    "BENCHMARKS": [
+     "yc2"
+    ],
+    "SMOKE": false,
+    "YC2_SUBSET": null,
+    "HF_OUT": "GraceFeel/uemr-bench-yc2",
+    "RUN_FEATS": false,
+    "RUN_OMNI": true,
+    "OMNI_TAGS": [
+     "best",
+     "pt"
+    ],
+    "SEED": 0
+   },
+   "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_GB": 39.5,
+    "fushion": "c7e020e uemr_htstep.final_bench: benchmark zero-shot theo configs/uemr_final.json (UEMR_CHOT_03 §4-9): annotation giả định dạng HT-Step cho HTStepDataset, dòng R0-R8 với θ / L_min / L_fill của config (L của R2 tính lại), chất lượng cắt, chấm mọi dòng x cột + pt, cặp CI, tiêu chí K1-K6; run_uniav student bỏ qua video không có đoạn; test giả lập",
+    "hanli": "77fc4fa Metrics of other works: official mAP@0.3/0.5/0.7, full/partial match mAP, step grounding R@1",
+    "omni_fix": "ab772eb notebook train ô 1: sh() đọc byte, giữ CR để thanh tqdm vẽ đè 1 dòng thay vì in mỗi lần nhích 1 dòng",
+    "smoke": false
+   },
+   "sec": 27344.5
+  }
+ ]
+}

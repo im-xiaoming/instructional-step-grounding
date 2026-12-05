@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "benchmark": "yc2",
+ "subset": "training + validation",
+ "smoke": false,
+ "uemr_final_sha256": "c9840ffbc964a4b0ed70baee157213adaaa6526178316c80a8435e7d2fcdbde3",
+ "main_method": "UEMR-Full",
+ "params": {
+  "theta": 0.402,
+  "r6_postprocess": {
+   "k_max": 30,
+   "d_min": 2.0,
+   "merge_tiou": 0.7
+  },
+  "l_min": 5.0,
+  "l_fill": 10.0,
+  "beta_star": 1.0,
+  "agg": "max",
+  "omni_vectors": "fp16"
+ },
+ "annotation": {
+  "file": "youcookii_annotations_trainval.json (youcook2.eecs.umich.edu)",
+  "sha256": "6be6f3cdcf4448b4bdef27a869fadddfddeb9b20249d55558afabe354b246e80",
+  "official": true,
+  "subset": "training + validation"
+ },
+ "videos": 1500,
+ "videos_sha256": "82d2301bd53f14634209cf3379a772dc19c301ee8cda2706044f44f71b60ad62",
+ "queries": 11590,
+ "queries_sha256": "3131672b1b23f4d8e59fb4993afcc2ea057c17ac65ab30ba0e03f128ac715dd0",
+ "segments_sha256": {
+  "r0": "9bcaf9d2b7bd89aa43151825a210781227da8743127990f2975271a607aa629b",
+  "r2": "5566232b4b98f7da567d03f09233e7e8eb348fbaf5ce4da6171252fdf53fbe0d",
+  "r3": "d8b66887c3916417b52940405234eaffec83604b2b8f125dea88f7edac152b94",
+  "r6": "77f0857d4a1adf71f4be345e84c790e70294fc00ed74da71899db71f48767359",
+  "r7": "5acdc4824bdb868201a402fe89908667775bd8380b739d3bc3aae2e7170f123e",
+  "r8": "09a8e993fba75c0f0e8c9a5d424166c17189c501dbe3933180e73e7222d53b22"
+ },
+ "chunk_sec_r2": 11.34,
+ "clips": {
+  "r0": 1500,
+  "r2": 42227,
+  "r3": 8088,
+  "r6": 8088,
+  "r7": 11590,
+  "r8": 42221
+ },
+ "uniav_raw_sha256": "8ad2b2db39dcaed495e25f940ab903781df6e62c8f9e384830be872cc35b27f3",
+ "adapter_sha256": {
+  "best": "5e9899aa043191a87abdfd92f19adf89282c0b3318ab38c40c41354faa9e208a",
+  "pt": "31e81f1c43ad7b3b37b5155ad84db9f87d28128cef9ea6c02e6c3d22df380143"
+ },
+ "multi_positive": "câu đúng khi video chứa bước có text giống hệt sau normalize (lower, bỏ dấu câu, gộp khoảng trắng), kể cả chính video của câu; VCMR multi: đoạn điểm cao nhất của video đúng tốt nhất phải có tIoU >= 0.5 với một bước có cùng text trong chính video đó",
+ "eval": {
+  "metrics": [
+   "R@1",
+   "R@5",
+   "R@10",
+   "MdR",
+   "VCMR R@1"
+  ],
+  "modes": [
+   "multi",
+   "strict"
+  ],
+  "main_mode": "multi",
+  "bootstrap": {
+   "unit": "video",
+   "n_boot": 1000,
+   "seed": 0,
+   "ci": 95,
+   "code": "omni_retrieval.evaluate.paired_bootstrap"
+  }
+ },
+ "criteria": {
+  "UEMR": "phương pháp chính của uemr_final.json trên R8; multi-positive, R@1; đạt khi cận dưới CI 95 % > 0",
+  "K1": "UEMR - R0 (b)",
+  "K2": "UEMR - R3 cùng cột",
+  "K3": "VCMR R6 (b) - VCMR R3 (b)",
+  "K4": "UEMR-Lite R8 - R0 (b)",
+  "K5": "(U) - (b) trên R8",
+  "K6": "chỉ báo: UEMR - R2, C1 - R6 (b), R7 - UEMR, pt - best (R0, R8)"
+ },
+ "rules": {
+  "zscore": "μ, σ của cos trên mọi cặp (câu của kho, đoạn R8 của kho), cho (b) và (S); tính lại trên từng bộ; không dùng nhãn",
+  "r2_chunk": "L sao cho tổng clip R2 gần nhất tổng clip R8 trên từng bộ (uemr_htstep.partitions.pick_chunk, 0,01 s, hoà lấy L lớn hơn); không dùng nhãn",
+  "no_r6": "không đề xuất nào >= θ: giữ đề xuất conf cao nhất (postprocess_uemr, như dev); video không có đề xuất nào: không có đoạn R6 / R3, R8 = đoạn lấp"
+ },
+ "fushion": "c7e020e uemr_htstep.final_bench: benchmark zero-shot theo configs/uemr_final.json (UEMR_CHOT_03 §4-9): annotation giả định dạng HT-Step cho HTStepDataset, dòng R0-R8 với θ / L_min / L_fill của config (L của R2 tính lại), chất lượng cắt, chấm mọi dòng x cột + pt, cặp CI, tiêu chí K1-K6; run_uniav student bỏ qua video không có đoạn; test giả lập",
+ "locked_at": "2026-11-19 14:37:30"
+}

@@ -1,0 +1,281 @@
+{
+ "gpu": "NVIDIA A100-SXM4-40GB, 40960 MiB",
+ "smoke": false,
+ "batch": 32,
+ "decode_ahead": 8,
+ "warm": 3,
+ "hanli": "77fc4fa55ed46a24bd4a476c22891c1a1942be4b 2026-11-09",
+ "fushion": "c7e020e1f89b901bb10430b4e2bfcacbc5aa3fb1 2026-11-13",
+ "uemr": "e790d4208a7bf5e8c7e0fc5a5701d21869201b36 2026-11-15",
+ "internvideo": "3965eef16e2dadd0ea6c8d0cc29c8a3039df52e3 2026-07-02",
+ "extract_features_commit": "b878676 2026-11-08 Pipeline: CSV share for the Colab launcher, skip already extracted ids, resume partial HF tars",
+ "ckpt_sha256": {
+  "1B_ft_k710_ft_k400_f16.pth": "46f7f3e11ca9dcb2",
+  "audio_6b.pth": "5cc8b0468a46e36b"
+ },
+ "sample": {
+  "val": [
+   {
+    "id": "0VHq-W9DHTU",
+    "duration": 239.0,
+    "tier": 0,
+    "mp4": "part1/0VHq-W9DHTU.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "4rrIFuQ1vgI",
+    "duration": 239.0,
+    "tier": 0,
+    "mp4": "part1/4rrIFuQ1vgI.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "87Tf4C0ocy4",
+    "duration": 189.0,
+    "tier": 0,
+    "mp4": "part1/87Tf4C0ocy4.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "EmB_en7exIs",
+    "duration": 163.0,
+    "tier": 0,
+    "mp4": "part1/EmB_en7exIs.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "HNldTdtBxcM",
+    "duration": 209.0,
+    "tier": 0,
+    "mp4": "part1/HNldTdtBxcM.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "JNvScNX6eVo",
+    "duration": 163.0,
+    "tier": 0,
+    "mp4": "part1/JNvScNX6eVo.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "PR7TQ4jGmcA",
+    "duration": 178.0,
+    "tier": 0,
+    "mp4": "part1/PR7TQ4jGmcA.mp4",
+    "ref_tar": "feats/part1_colab.tar"
+   },
+   {
+    "id": "T7nUvdvTwqk",
+    "duration": 76.0,
+    "tier": 0,
+    "mp4": "part1/T7nUvdvTwqk.mp4",
+    "ref_tar": "feats/part1_colab.tar"
+   },
+   {
+    "id": "kw-ZFg9TfJU",
+    "duration": 176.0,
+    "tier": 0,
+    "mp4": "part2/kw-ZFg9TfJU.mp4",
+    "ref_tar": "feats/val_iv2.tar"
+   },
+   {
+    "id": "mrz1RV6qmXM",
+    "duration": 223.0,
+    "tier": 0,
+    "mp4": "part2/mrz1RV6qmXM.mp4",
+    "ref_tar": "feats/val_iv2.tar"
+   },
+   {
+    "id": "-XBAQ4k7BOQ",
+    "duration": 275.0,
+    "tier": 1,
+    "mp4": "part1/-XBAQ4k7BOQ.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "40Dq1r2XfwE",
+    "duration": 307.0,
+    "tier": 1,
+    "mp4": "part1/40Dq1r2XfwE.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "Kvw7pb_8xUo",
+    "duration": 402.0,
+    "tier": 1,
+    "mp4": "part1/Kvw7pb_8xUo.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "RU9ez-3SywM",
+    "duration": 370.0,
+    "tier": 1,
+    "mp4": "part1/RU9ez-3SywM.mp4",
+    "ref_tar": "feats/part1_colab.tar"
+   },
+   {
+    "id": "dSS7gOeLhYQ",
+    "duration": 377.0,
+    "tier": 1,
+    "mp4": "part2/dSS7gOeLhYQ.mp4",
+    "ref_tar": "feats/part2_vast.tar"
+   },
+   {
+    "id": "kHnQ8qZR_QI",
+    "duration": 298.0,
+    "tier": 1,
+    "mp4": "part2/kHnQ8qZR_QI.mp4",
+    "ref_tar": "feats/val_iv2.tar"
+   },
+   {
+    "id": "o_e48WFsCAA",
+    "duration": 302.0,
+    "tier": 1,
+    "mp4": "part2/o_e48WFsCAA.mp4",
+    "ref_tar": "feats/val_iv2.tar"
+   },
+   {
+    "id": "pBKQTWKt13I",
+    "duration": 372.0,
+    "tier": 1,
+    "mp4": "part2/pBKQTWKt13I.mp4",
+    "ref_tar": "feats/val_iv2.tar"
+   },
+   {
+    "id": "sV0G4yuqrqc",
+    "duration": 282.0,
+    "tier": 1,
+    "mp4": "part2/sV0G4yuqrqc.mp4",
+    "ref_tar": "feats/zz_fix_20261106.tar"
+   },
+   {
+    "id": "t8q9OdPxBRY",
+    "duration": 350.0,
+    "tier": 1,
+    "mp4": "part2/t8q9OdPxBRY.mp4",
+    "ref_tar": "feats/val_iv2.tar"
+   },
+   {
+    "id": "-v6urC0nhdo",
+    "duration": 865.0,
+    "tier": 2,
+    "mp4": "part1/-v6urC0nhdo.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "2mDxeK5aIsM",
+    "duration": 452.0,
+    "tier": 2,
+    "mp4": "part1/2mDxeK5aIsM.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "G_PGTLaPkUE",
+    "duration": 1067.0,
+    "tier": 2,
+    "mp4": "part1/G_PGTLaPkUE.mp4",
+    "ref_tar": "feats/part1_pc.tar"
+   },
+   {
+    "id": "RajBSw4zpPc",
+    "duration": 597.0,
+    "tier": 2,
+    "mp4": "part1/RajBSw4zpPc.mp4",
+    "ref_tar": "feats/part1_colab.tar"
+   },
+   {
+    "id": "SgVIokbOtVw",
+    "duration": 520.0,
+    "tier": 2,
+    "mp4": "part1/SgVIokbOtVw.mp4",
+    "ref_tar": "feats/part1_colab.tar"
+   },
+   {
+    "id": "Uxfjul2RQm4",
+    "duration": 540.0,
+    "tier": 2,
+    "mp4": "part2/Uxfjul2RQm4.mp4",
+    "ref_tar": "feats/part2_vast.tar"
+   },
+   {
+    "id": "_dsYjN4kSL0",
+    "duration": 483.0,
+    "tier": 2,
+    "mp4": "part2/_dsYjN4kSL0.mp4",
+    "ref_tar": "feats/part2_vast.tar"
+   },
+   {
+    "id": "k9jm_trt1VM",
+    "duration": 446.0,
+    "tier": 2,
+    "mp4": "part2/k9jm_trt1VM.mp4",
+    "ref_tar": "feats/val_iv2.tar"
+   },
+   {
+    "id": "mPRrUlJAwqs",
+    "duration": 676.0,
+    "tier": 2,
+    "mp4": "part2/mPRrUlJAwqs.mp4",
+    "ref_tar": "feats/val_iv2.tar"
+   },
+   {
+    "id": "x5JtwhxwpJo",
+    "duration": 525.0,
+    "tier": 2,
+    "mp4": "part2/x5JtwhxwpJo.mp4",
+    "ref_tar": "feats/part2_colab.tar"
+   }
+  ],
+  "yc2": [
+   {
+    "id": "05ZSU-5UkXw",
+    "duration": 153.74
+   },
+   {
+    "id": "1m17Yoh73uU",
+    "duration": 281.51
+   },
+   {
+    "id": "3o2slUH6UmE",
+    "duration": 324.22
+   },
+   {
+    "id": "Acqpfz6lQc4",
+    "duration": 467.74
+   },
+   {
+    "id": "G5DNP4qv51c",
+    "duration": 219.14
+   },
+   {
+    "id": "ILS3z1zpD8k",
+    "duration": 129.88
+   },
+   {
+    "id": "UcSg3-vlwg0",
+    "duration": 215.25
+   },
+   {
+    "id": "byZj4mfOJ2s",
+    "duration": 340.6
+   },
+   {
+    "id": "oITe5vDxbVo",
+    "duration": 514.67
+   },
+   {
+    "id": "qRSZEN6g8jY",
+    "duration": 343.61
+   }
+  ],
+  "val_tier_cuts_s": [
+   253.0,
+   442.33
+  ]
+ },
+ "mean_duration_min": {
+  "val_510": 6.525,
+  "yc2_1500": 5.26
+ },
+ "adapter_sha256": "5e9899aa043191a87abdfd92f19adf89282c0b3318ab38c40c41354faa9e208a"
+}
