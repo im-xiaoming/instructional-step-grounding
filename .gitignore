@@ -30,3 +30,8 @@ venv
 htstep-omni-av-best
 NUL
 *.docx
+# notebooks: code (no outputs) is committed; notebooks with results cited in the report stay local
+!notebooks/*.ipynb
+!uemr/notebooks/uemr/*.ipynb
+notebooks_ket_qua/
+!uemr/third_party/omni_fix/**/data/

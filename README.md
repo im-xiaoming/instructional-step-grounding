@@ -90,3 +90,18 @@ benchmark/            evaluation: valid loop (validate.py), metrics (metrics.py,
                       eval_htstep.py (metrics of other works), evaluation/ = official HT-Step evaluation
 tools/                data preparation (features, text vectors); pipeline/ = video download + feature extraction
 ```
+
+## UEMR (step retrieval, thesis report)
+
+`uemr/` = code of the thesis report (UEMR: cut each video into step segments with the grounding model, encode them with
+OmniRetriever-HT, MaxSim retrieval), copied from Fushion `htstep` @ `1ff7a5c`. Run from `uemr/`:
+`PYTHONPATH=. python -m uemr_htstep.<module>`, tests: `PYTHONPATH=. pytest tests omni_retrieval/tests`.
+Environment: `uemr/requirements.txt` (not the one above). Run order and where each number comes from:
+`uemr/docs/uemr_chot/HUONG_DAN_CHAY.md`, `uemr/docs/uemr_chot/CODE_O_DAU.md`.
+
+- `uemr/notebooks/uemr/`: Colab notebooks (teacher vectors, grounding model training, dev encoding, YouCook2 benchmark).
+  They clone Fushion, HanLi-Retriever `77fc4fa` (grounding model (a)) and Omni-Retriever-Custom `htstep_lora` @ `ab772eb`
+  at pinned commits.
+- `notebooks/`: reviewer runs of the paper (modality / multi-task ablation, recipe, feature cost).
+- Notebooks with outputs (the runs cited in the report) and their PDF logs are kept locally in `notebooks_ket_qua/`,
+  not in git.
