@@ -1,0 +1,98 @@
+{
+ "manifest": "GraceFeel/htstep-omni-clips meta/val_omni_htstep.jsonl",
+ "manifest_sha256": "adc2b9a10d214d9180c1eb1261673741ce4a171c2b635f7841af14492470d6c5",
+ "videos": 512,
+ "videos_with_queries": 510,
+ "queries": 2990,
+ "distinct texts": 930,
+ "% queries whose text is in >= 2 videos": 83.21070234113712,
+ "mean videos per text": 2.227956989247312,
+ "top": [
+  {
+   "text": "bake a sweet potato pie combine the brown sugar sweet potatoes and spices in a mixing bowl",
+   "videos": 5
+  },
+  {
+   "text": "brine truss and roast a turkey brine the bird",
+   "videos": 5
+  },
+  {
+   "text": "cook brussels sprouts with chestnuts season to taste",
+   "videos": 5
+  },
+  {
+   "text": "cook prime rib prep the meat to your liking",
+   "videos": 5
+  },
+  {
+   "text": "cure bacon rub the cure into the meat",
+   "videos": 5
+  },
+  {
+   "text": "make a cuban sandwich add cheese to both sides",
+   "videos": 5
+  },
+  {
+   "text": "make a cuban sandwich cover one side with dill pickles",
+   "videos": 5
+  },
+  {
+   "text": "make arancini heat a large frying pan with oil you may deep fry them in batches which is the traditional method or pan fry them",
+   "videos": 5
+  },
+  {
+   "text": "make arancini using an ice cream scoop or spoon make balls out of the risotto",
+   "videos": 5
+  },
+  {
+   "text": "make arancini when golden all over transfer to some paper towel to drain any surplus oil",
+   "videos": 5
+  },
+  {
+   "text": "make broccoli cheese soup add the flour to make a roux",
+   "videos": 5
+  },
+  {
+   "text": "make chicken taquitos put the shredded chicken slices in a line at the edges of a tortilla",
+   "videos": 5
+  },
+  {
+   "text": "make chiles rellenos place the stuffed peppers into the pan",
+   "videos": 5
+  },
+  {
+   "text": "make chiles rellenos stuff the chiles",
+   "videos": 5
+  },
+  {
+   "text": "make crepes suzette add the orange juice and mix well",
+   "videos": 5
+  },
+  {
+   "text": "make crepes suzette add the sugar and water",
+   "videos": 5
+  },
+  {
+   "text": "make crepes suzette move the crepes with the wooden spatula to help incorporate the sauce while heating the crepes in the frying pan",
+   "videos": 5
+  },
+  {
+   "text": "make dim sum fold and press the edges",
+   "videos": 5
+  },
+  {
+   "text": "make kimchi jjigae add one cup of kimchi",
+   "videos": 5
+  },
+  {
+   "text": "make mango chutney add the sugar salt and paprika in the pan",
+   "videos": 5
+  }
+ ],
+ "report": {
+  "queries": 2990,
+  "distinct texts": 930,
+  "% queries whose text is in >= 2 videos": 83.21
+ },
+ "khop_bao_cao": true
+}

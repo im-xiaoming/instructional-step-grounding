@@ -1,0 +1,252 @@
+{
+ "code_commit": "e790d4208a7bf5e8c7e0fc5a5701d21869201b36",
+ "teacher": "/content/omni_best",
+ "ridge_lambda_of_model": 3000.0,
+ "train_videos": 7146,
+ "val_videos_with_features": 512,
+ "val_videos_with_teacher": 510,
+ "train_segments": 33445,
+ "val_segments": 2990,
+ "rows": {
+  "text_step": {
+   "inputs": [
+    "step"
+   ],
+   "dim": 512,
+   "by_lambda": {
+    "100": {
+     "OmniCosC": 49.28065872192383,
+     "OmniR@1": 8.093645484949834
+    },
+    "1000": {
+     "OmniCosC": 47.56306076049805,
+     "OmniR@1": 6.889632107023411
+    },
+    "3000": {
+     "OmniCosC": 46.181053161621094,
+     "OmniR@1": 5.953177257525083
+    },
+    "10000": {
+     "OmniCosC": 44.03166580200195,
+     "OmniR@1": 4.983277591973244
+    }
+   },
+   "paper": 49.28
+  },
+  "seg_mean": {
+   "inputs": [
+    "mean"
+   ],
+   "dim": 1536,
+   "by_lambda": {
+    "100": {
+     "OmniCosC": 67.76663970947266,
+     "OmniR@1": 55.31772575250836
+    },
+    "1000": {
+     "OmniCosC": 67.7242431640625,
+     "OmniR@1": 53.74581939799331
+    },
+    "3000": {
+     "OmniCosC": 67.1073226928711,
+     "OmniR@1": 50.40133779264214
+    },
+    "10000": {
+     "OmniCosC": 65.48168182373047,
+     "OmniR@1": 45.11705685618729
+    }
+   },
+   "paper": 67.77
+  },
+  "default": {
+   "inputs": [
+    "mean",
+    "max",
+    "glob"
+   ],
+   "dim": 4608,
+   "by_lambda": {
+    "100": {
+     "OmniCosC": 67.70374298095703,
+     "OmniR@1": 62.675585284280935
+    },
+    "1000": {
+     "OmniCosC": 69.307373046875,
+     "OmniR@1": 61.63879598662207
+    },
+    "3000": {
+     "OmniCosC": 69.51981353759766,
+     "OmniR@1": 60.0
+    },
+    "10000": {
+     "OmniCosC": 68.9300308227539,
+     "OmniR@1": 56.58862876254181
+    }
+   },
+   "paper": 69.52
+  },
+  "default+recipe": {
+   "inputs": [
+    "mean",
+    "max",
+    "glob",
+    "recipe"
+   ],
+   "dim": 5120,
+   "by_lambda": {
+    "100": {
+     "OmniCosC": 68.80091857910156,
+     "OmniR@1": 62.474916387959865
+    },
+    "1000": {
+     "OmniCosC": 70.38723754882812,
+     "OmniR@1": 61.67224080267559
+    },
+    "3000": {
+     "OmniCosC": 70.58247375488281,
+     "OmniR@1": 60.16722408026756
+    },
+    "10000": {
+     "OmniCosC": 70.00521850585938,
+     "OmniR@1": 57.22408026755853
+    }
+   },
+   "paper": 70.58
+  },
+  "default+step": {
+   "inputs": [
+    "mean",
+    "max",
+    "glob",
+    "step"
+   ],
+   "dim": 5120,
+   "by_lambda": {
+    "100": {
+     "OmniCosC": 69.3582534790039,
+     "OmniR@1": 65.7190635451505
+    },
+    "1000": {
+     "OmniCosC": 70.9091567993164,
+     "OmniR@1": 65.38461538461539
+    },
+    "3000": {
+     "OmniCosC": 71.12487030029297,
+     "OmniR@1": 64.31438127090301
+    },
+    "10000": {
+     "OmniCosC": 70.5962142944336,
+     "OmniR@1": 60.5685618729097
+    }
+   },
+   "paper": null
+  },
+  "default+recipe+step": {
+   "inputs": [
+    "mean",
+    "max",
+    "glob",
+    "recipe",
+    "step"
+   ],
+   "dim": 5632,
+   "by_lambda": {
+    "100": {
+     "OmniCosC": 69.75055694580078,
+     "OmniR@1": 64.51505016722408
+    },
+    "1000": {
+     "OmniCosC": 71.33413696289062,
+     "OmniR@1": 64.64882943143813
+    },
+    "3000": {
+     "OmniCosC": 71.54969787597656,
+     "OmniR@1": 63.07692307692308
+    },
+    "10000": {
+     "OmniCosC": 71.02403259277344,
+     "OmniR@1": 60.668896321070235
+    }
+   },
+   "paper": 71.12
+  },
+  "knn10": {
+   "inputs": [
+    "mean",
+    "max",
+    "glob"
+   ],
+   "k": 10,
+   "result": {
+    "OmniCosC": 52.04526138305664,
+    "OmniR@1": 11.505016722408026
+   },
+   "paper": null
+  },
+  "knn10_seg_mean": {
+   "inputs": [
+    "mean"
+   ],
+   "k": 10,
+   "result": {
+    "OmniCosC": 51.99494934082031,
+    "OmniR@1": 10.0
+   },
+   "paper": null
+  },
+  "knn50": {
+   "inputs": [
+    "mean",
+    "max",
+    "glob"
+   ],
+   "k": 50,
+   "result": {
+    "OmniCosC": 52.7559928894043,
+    "OmniR@1": 9.19732441471572
+   },
+   "paper": 52.76
+  },
+  "knn50_seg_mean": {
+   "inputs": [
+    "mean"
+   ],
+   "k": 50,
+   "result": {
+    "OmniCosC": 52.1789436340332,
+    "OmniR@1": 8.42809364548495
+   },
+   "paper": null
+  },
+  "knn100": {
+   "inputs": [
+    "mean",
+    "max",
+    "glob"
+   ],
+   "k": 100,
+   "result": {
+    "OmniCosC": 51.69022750854492,
+    "OmniR@1": 8.127090301003344
+   },
+   "paper": null
+  },
+  "knn100_seg_mean": {
+   "inputs": [
+    "mean"
+   ],
+   "k": 100,
+   "result": {
+    "OmniCosC": 51.02082443237305,
+    "OmniR@1": 7.25752508361204
+   },
+   "paper": null
+  }
+ },
+ "anchor": {
+  "paper": 69.52,
+  "now": 69.52,
+  "ok": true
+ },
+ "teacher_config_sha256": "f9abbce3876926d96d531de27e5469078d4f728c49ff5b0de2378df9335512b3"
+}

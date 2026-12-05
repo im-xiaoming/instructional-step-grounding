@@ -1,0 +1,64 @@
+$ /usr/bin/python3 -m pytest -q tests/test_bao_cao_yc2.py
+...                                                                      [100%]
+3 passed in 0.20s
+
+$ /usr/bin/python3 -m uemr_htstep.run_uniav recipe --uniav-repo /content/HanLi-Retriever --taxonomy /content/htstep_official/data/taxonomy.csv --ckpt /content/ckpt/model_best.pth.tar --step-emb /content/ckpt/text_feats/step_emb_iv2j.npz --feat-dir /content/bench/yc2/feats_k400 --omni-dir /content/empty_omni --videos /content/bench/yc2/uniav/videos.txt --annotations /content/bench/yc2/uniav/annotations_bench.json --out /content/nguon/c_recipe --device cuda
+recipe.jsonl: 1500 videos
+
+$ /usr/bin/python3 -m uemr_htstep.recipe_yc2 --recipe /content/nguon/c_recipe/recipe.jsonl --raw /content/bench/yc2/uniav/uniav_raw.jsonl --bench /content/bench/yc2 --out /content/nguon/c_recipe/recipe_yc2.json
+recipe top-1 trùng lượt chính: 1500 / 1500 video
+{
+ "ghi chú": "sau khi khoá, chỉ báo; độ tự tin không phải độ đúng",
+ "nhóm": {
+  "thấp": {
+   "video": 500,
+   "câu": 3809,
+   "p_top1 min–max": [
+    0.0832,
+    0.3642
+   ],
+   "R@1 Student": 3.780519821475453,
+   "R@1 Omni": 10.65896560777107,
+   "(Omni + student) − Omni": {
+    "A - B": -2.940404305592019,
+    "CI": "[-4.01, -1.84]",
+    "ci_low": -4.0085162592182035,
+    "ci_high": -1.8448494230227976
+   }
+  },
+  "giữa": {
+   "video": 500,
+   "câu": 3941,
+   "p_top1 min–max": [
+    0.3645,
+    0.6052
+   ],
+   "R@1 Student": 3.8061405734585128,
+   "R@1 Omni": 10.403450900786602,
+   "(Omni + student) − Omni": {
+    "A - B": -1.9791930981984267,
+    "CI": "[-3.03, -1.04]",
+    "ci_low": -3.0346285445868824,
+    "ci_high": -1.0367415431907088
+   }
+  },
+  "cao": {
+   "video": 500,
+   "câu": 3840,
+   "p_top1 min–max": [
+    0.6053,
+    0.9971
+   ],
+   "R@1 Student": 4.635416666666667,
+   "R@1 Omni": 11.40625,
+   "(Omni + student) − Omni": {
+    "A - B": -1.6145833333333335,
+    "CI": "[-2.69, -0.48]",
+    "ci_low": -2.688735743180463,
+    "ci_high": -0.47767425005246006
+   }
+  }
+ },
+ "giả thuyết ủng hộ": true
+}
+
