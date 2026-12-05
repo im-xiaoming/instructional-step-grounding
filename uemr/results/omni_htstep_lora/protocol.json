@@ -1,0 +1,61 @@
+{
+ "values": {
+  "site": "Colab Pro: precut on a CPU runtime, train / eval on one A100 (bf16)",
+  "method": "LoRA continued from the pt adapter (PeftModel.from_pretrained is_trainable=True); r=16, alpha=32, dropout 0.05 from adapter_config.json; q/k/v of the 28 LLM layers",
+  "trained": "LORA_ONLY=True: lora_A / lora_B only; classify_linear, beats_ln, beats_proj = pt, frozen",
+  "precision": "bf16, no quantisation",
+  "loss": "pairwise symmetric InfoNCE text <-> audio+video, USE_TUPLE_INFONCE=False, temperature 0.01",
+  "batch": "effective 32 with GradCache (--grad_cache_chunk K from the probe)",
+  "negatives": "pairs (i, j != i) with the same step text masked in both directions (--mask_same_text True)",
+  "augment": "off (video, audio, text)",
+  "preprocessing": "8 frames linspace over [start, end], max_pixels = min_pixels = 50176, audio 16 kHz centre-cut / zero-padded to 8 s, classify_type all_layer, BEATs on; pre-cut clips (scripts/precut_htstep.py)",
+  "validation": "HT-Step val_seen, every step of every val video with an mp4; checkpoint = best t2v R@1 (paper protocol, diagonal); no dev",
+  "data": "train: every subset == train video with a readable mp4, val: every val_seen video with a readable mp4, no dev; 6MBctYaMU8U (YouCook2) out; UniAV step rule (Full + Partial, end > start, first 48 in json order); text f'{activity}: {headline.strip()}' from taxonomy.csv; id f'{video_id}#{step_idx}'; AV1 -> lossless H.264 before cutting, empty video track out, start past the end out, end past the end clamped",
+  "libraries": "decord==0.6.0, av==19.0.2, transformers==4.51.3 (requirements-htstep.txt)",
+  "checkpoints": "every 200 optimiser steps and after every eval (LoRA + optimizer + scheduler + RNG + data position), last + best (LoRA tensors only, heads = pt)",
+  "benchmark": "OmniRetriever-Bench 12 directions, pt once and the best checkpoint once; forgetting track t2av/av2t on 1000 fixed records (seed 0), logged only",
+  "hyper": {
+   "lr": 0.0001,
+   "schedule": "cosine",
+   "warmup_ratio": 0.03,
+   "weight_decay": 0.01,
+   "optimizer": "AdamW",
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "max_epochs": 2,
+   "eval": "every 1/4 epoch (1/2 if one val pass > 15% of an epoch in the probe)",
+   "early_stop": "3 evals without a better R@1",
+   "seed": 42
+  }
+ },
+ "eval_every_frac": 0.25,
+ "grad_cache_chunk": 2,
+ "gradient_checkpointing": false,
+ "files": {
+  "train_omni_htstep.jsonl": "0a7a261326b2239070086f49c02cbf035b97bed6ea3627ae9bac5cb0d8cf7ebb",
+  "val_omni_htstep.jsonl": "adc2b9a10d214d9180c1eb1261673741ce4a171c2b635f7841af14492470d6c5",
+  "htstep_split_omni.json": "4829468e2cbaf0ef9a2fc3f87b06a4574194482d27d522a376110bdb389d07d5",
+  "items_train.jsonl": "4ad730345a2ccd10faae3f4f9c4a34f67179448b28fff608f436b9a4a7b0cb22",
+  "items_val.jsonl": "e51fdc8f69feeddfce7d3b51f3f3063ce9272f09f67b39b86e359bb20068e6dd",
+  "dropped_steps.json": "c55a3e88e91108c0389a1a21bbd7d3897aba2a316fd2e7a6330692d79c7115bd"
+ },
+ "model": {
+  "repo": "nguyenminh04/omni-model",
+  "beats": "BEATs_iter3_plus_AS2M_finetuned_on_AS2M_cpt2.pt",
+  "beats_sha256": "e5815275a04b6885e7b8af63d120b29bffae2cd2225cf4915e1ec6d819d3022c"
+ },
+ "adapter": {
+  "repo": "nguyenminh04/omni-adapters",
+  "file": "omniretriever-7b/adapter_model.safetensors",
+  "sha256": "31e81f1c43ad7b3b37b5155ad84db9f87d28128cef9ea6c02e6c3d22df380143",
+  "author_repo": "YunzeLiu/OmniRetriever-7B",
+  "author_sha256": "31e81f1c43ad7b3b37b5155ad84db9f87d28128cef9ea6c02e6c3d22df380143",
+  "same_as_author": true
+ },
+ "git": {
+  "commit": "e1eb98496e7a4971bae8636a5814c6e3e9f609af",
+  "branch": "htstep_lora"
+ }
+}

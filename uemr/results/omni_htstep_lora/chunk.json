@@ -1,0 +1,10 @@
+{
+ "grad_cache_chunk": 2,
+ "gradient_checkpointing": false,
+ "eval_every_frac": 0.25,
+ "epoch_hours": 8.61,
+ "val_pass_hours": 0.46,
+ "run_hours_max": 21.4,
+ "colab_sessions": 2,
+ "gpu": "NVIDIA A100-SXM4-40GB"
+}

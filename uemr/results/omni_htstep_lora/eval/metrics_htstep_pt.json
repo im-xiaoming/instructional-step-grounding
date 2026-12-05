@@ -1,0 +1,33 @@
+{
+ "tag": "pt",
+ "adapter": "/content/adapters/omniretriever-7b",
+ "manifest": "/content/htstep_clips/meta/val_omni_htstep.jsonl",
+ "manifest_sha256": "adc2b9a10d214d9180c1eb1261673741ce4a171c2b635f7841af14492470d6c5",
+ "t2v": {
+  "R@1": 7.157,
+  "R@5": 22.04,
+  "R@10": 32.709,
+  "NDCG@10": 18.045,
+  "MRR": 15.213,
+  "median_rank": 28.0,
+  "R@1_multi": 28.595
+ },
+ "v2t": {
+  "R@1": 21.973,
+  "R@5": 31.806,
+  "R@10": 40.803,
+  "NDCG@10": 29.568,
+  "MRR": 27.675,
+  "median_rank": 19.0,
+  "R@1_multi": 21.973
+ },
+ "n": 2990,
+ "failed": 0,
+ "seconds": 1532.2,
+ "vram_gb": {
+  "after_load": 18.35,
+  "eval_peak_allocated": 18.64,
+  "eval_peak_reserved": 19.02
+ },
+ "failed_ids": []
+}

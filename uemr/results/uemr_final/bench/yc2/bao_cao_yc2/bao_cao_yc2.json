@@ -1,0 +1,229 @@
+{
+ "ghi chú": "phân tích sau khi khoá, chỉ báo",
+ "U R6 - U R3": {
+  "multi": {
+   "A - B": 1.2338222605694564,
+   "CI": "[+0.66, +1.76]",
+   "ci_low": 0.6641694604202373,
+   "ci_high": 1.7635586349744943
+  },
+  "strict": {
+   "A - B": 1.2165660051768767,
+   "CI": "[+0.63, +1.71]",
+   "ci_low": 0.6330314506995571,
+   "ci_high": 1.7093350903889142
+  },
+  "VCMR multi": {
+   "A - B": 1.5703192407247626,
+   "CI": "[+1.16, +1.94]",
+   "ci_low": 1.1638026502625611,
+   "ci_high": 1.944414698696871
+  }
+ },
+ "ví dụ 7.7": [
+  {
+   "loại": "thắng Cả video",
+   "số câu thoả": 634,
+   "caption_id": "pYbA5YOcnIo_6",
+   "video_id": "pYbA5YOcnIo",
+   "câu": "add the sauce packet to the wok",
+   "đoạn GT": [
+    393.0,
+    420.0
+   ],
+   "tIoU GT với Sự kiện tốt nhất": 0.306,
+   "hạng multi": {
+    "b R0": 22,
+    "S R0": 91,
+    "U R0": 30,
+    "b R3": 10,
+    "S R3": 60,
+    "U R3": 32,
+    "b R6": 1,
+    "S R6": 14,
+    "U R6": 1,
+    "b R2": 1,
+    "S R2": 42,
+    "U R2": 3,
+    "b R8": 1,
+    "S R8": 36,
+    "U R8": 1,
+    "b R7": 69,
+    "S R7": 40,
+    "U R7": 35
+   },
+   "VCMR U R8": 0,
+   "top1_video": "pYbA5YOcnIo",
+   "top1_seg": [
+    411.4,
+    421.11
+   ],
+   "top1_score": 0.3993,
+   "top1_is_fill": false,
+   "tIoU đoạn trả về với GT": 0.306,
+   "khung GT": [
+    "/content/bao_cao_yc2/pYbA5YOcnIo_6_gt_25.jpg",
+    "/content/bao_cao_yc2/pYbA5YOcnIo_6_gt_50.jpg",
+    "/content/bao_cao_yc2/pYbA5YOcnIo_6_gt_75.jpg"
+   ],
+   "khung trả về": [
+    "/content/bao_cao_yc2/pYbA5YOcnIo_6_ret_25.jpg",
+    "/content/bao_cao_yc2/pYbA5YOcnIo_6_ret_50.jpg",
+    "/content/bao_cao_yc2/pYbA5YOcnIo_6_ret_75.jpg"
+   ]
+  },
+  {
+   "loại": "bỏ sót nhưng đoạn lấp cứu",
+   "số câu thoả": 477,
+   "caption_id": "a6tBjoYxbYQ_4",
+   "video_id": "a6tBjoYxbYQ",
+   "câu": "spread mascarpone across the top of the sushi",
+   "đoạn GT": [
+    127.0,
+    134.0
+   ],
+   "tIoU GT với Sự kiện tốt nhất": 0.0,
+   "hạng multi": {
+    "b R0": 17,
+    "S R0": 21,
+    "U R0": 13,
+    "b R3": 32,
+    "S R3": 154,
+    "U R3": 41,
+    "b R6": 21,
+    "S R6": 133,
+    "U R6": 36,
+    "b R2": 1,
+    "S R2": 280,
+    "U R2": 8,
+    "b R8": 1,
+    "S R8": 296,
+    "U R8": 1,
+    "b R7": 1,
+    "S R7": 136,
+    "U R7": 9
+   },
+   "VCMR U R8": 0,
+   "top1_video": "a6tBjoYxbYQ",
+   "top1_seg": [
+    121.02,
+    130.9
+   ],
+   "top1_score": 0.3813,
+   "top1_is_fill": true,
+   "tIoU đoạn trả về với GT": 0.3,
+   "khung GT": [
+    "/content/bao_cao_yc2/a6tBjoYxbYQ_4_gt_25.jpg",
+    "/content/bao_cao_yc2/a6tBjoYxbYQ_4_gt_50.jpg",
+    "/content/bao_cao_yc2/a6tBjoYxbYQ_4_gt_75.jpg"
+   ],
+   "khung trả về": [
+    "/content/bao_cao_yc2/a6tBjoYxbYQ_4_ret_25.jpg",
+    "/content/bao_cao_yc2/a6tBjoYxbYQ_4_ret_50.jpg",
+    "/content/bao_cao_yc2/a6tBjoYxbYQ_4_ret_75.jpg"
+   ]
+  },
+  {
+   "loại": "đúng khoảnh khắc",
+   "số câu thoả": 346,
+   "caption_id": "UfWND-lc4sc_4",
+   "video_id": "UfWND-lc4sc",
+   "câu": "wet the edges of a potsticker",
+   "đoạn GT": [
+    94.0,
+    102.0
+   ],
+   "tIoU GT với Sự kiện tốt nhất": 0.786,
+   "hạng multi": {
+    "b R0": 3,
+    "S R0": 2,
+    "U R0": 2,
+    "b R3": 6,
+    "S R3": 2,
+    "U R3": 3,
+    "b R6": 1,
+    "S R6": 4,
+    "U R6": 1,
+    "b R2": 10,
+    "S R2": 4,
+    "U R2": 5,
+    "b R8": 1,
+    "S R8": 3,
+    "U R8": 1,
+    "b R7": 1,
+    "S R7": 3,
+    "U R7": 2
+   },
+   "VCMR U R8": 1,
+   "top1_video": "UfWND-lc4sc",
+   "top1_seg": [
+    95.53,
+    101.82
+   ],
+   "top1_score": 0.3938,
+   "top1_is_fill": false,
+   "tIoU đoạn trả về với GT": 0.786,
+   "khung GT": [
+    "/content/bao_cao_yc2/UfWND-lc4sc_4_gt_25.jpg",
+    "/content/bao_cao_yc2/UfWND-lc4sc_4_gt_50.jpg",
+    "/content/bao_cao_yc2/UfWND-lc4sc_4_gt_75.jpg"
+   ],
+   "khung trả về": [
+    "/content/bao_cao_yc2/UfWND-lc4sc_4_ret_25.jpg",
+    "/content/bao_cao_yc2/UfWND-lc4sc_4_ret_50.jpg",
+    "/content/bao_cao_yc2/UfWND-lc4sc_4_ret_75.jpg"
+   ]
+  },
+  {
+   "loại": "thất bại",
+   "số câu thoả": 2231,
+   "caption_id": "HF49t8uVJOE_2",
+   "video_id": "HF49t8uVJOE",
+   "câu": "add ice cold water to the pot and stir",
+   "đoạn GT": [
+    63.0,
+    73.0
+   ],
+   "tIoU GT với Sự kiện tốt nhất": 0.213,
+   "hạng multi": {
+    "b R0": 767,
+    "S R0": 268,
+    "U R0": 520,
+    "b R3": 200,
+    "S R3": 151,
+    "U R3": 128,
+    "b R6": 668,
+    "S R6": 539,
+    "U R6": 568,
+    "b R2": 32,
+    "S R2": 309,
+    "U R2": 140,
+    "b R8": 24,
+    "S R8": 318,
+    "U R8": 129,
+    "b R7": 297,
+    "S R7": 216,
+    "U R7": 341
+   },
+   "VCMR U R8": 0,
+   "top1_video": "X4T4XjWNUgc",
+   "top1_seg": [
+    97.09,
+    106.79
+   ],
+   "top1_score": 0.3904,
+   "top1_is_fill": true,
+   "tIoU đoạn trả về với GT": null,
+   "khung GT": [
+    "/content/bao_cao_yc2/HF49t8uVJOE_2_gt_25.jpg",
+    "/content/bao_cao_yc2/HF49t8uVJOE_2_gt_50.jpg",
+    "/content/bao_cao_yc2/HF49t8uVJOE_2_gt_75.jpg"
+   ],
+   "khung trả về": [
+    "/content/bao_cao_yc2/HF49t8uVJOE_2_ret_25.jpg",
+    "/content/bao_cao_yc2/HF49t8uVJOE_2_ret_50.jpg",
+    "/content/bao_cao_yc2/HF49t8uVJOE_2_ret_75.jpg"
+   ]
+  }
+ ]
+}

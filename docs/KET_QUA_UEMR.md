@@ -1,8 +1,7 @@
 # UEMR: tìm bước trong video nấu ăn bằng một câu, có chỉ ra khoảnh khắc
 
-Báo cáo ngày 2026-11-14, theo khung `docs/uemr_chot/UEMR_CHOT_04_BAO_CAO.md`. **Bản này chưa có benchmark.** Mục 7 và câu kết luận cuối để
-trống, điền sau lượt thật của `notebooks/uemr/uemr_final_benchmark.ipynb`. Mọi số dưới đây là số **dev HT-Step**: chỉ dùng để chọn tham số,
-không phải kết quả kiểm định.
+Báo cáo ngày 2026-11-14, theo khung `docs/uemr_chot/UEMR_CHOT_04_BAO_CAO.md`; **cập nhật 2026-11-20 với benchmark YouCook2** (mục 1, 7, 10,
+11, 12). Kết quả kiểm định là mục 7. Số ở mục 6 là số **dev HT-Step**: chỉ dùng để chọn tham số. Mục 9 (ví dụ định tính) chưa làm.
 
 Quy ước:
 - Mọi số chép từ file kết quả trong `Fushion/results/uemr_final/` hoặc từ Nhật ký của file plan, có ghi nguồn. Repo Fushion, nhánh `htstep`.
@@ -24,8 +23,14 @@ Quy ước:
 
 ## 1. Tóm tắt
 
-- **Benchmark (YouCook2, zero-shot): chưa chạy.** Chưa có câu kết luận theo bảng ghi trước (file 03 §8). Lượt SMOKE 5 video đã đi hết
-  pipeline, mọi CHECK OK; số của lượt đó không được dùng.
+- **Benchmark YouCook2 (zero-shot, 1.500 video, 11.590 câu; mục 7): K1, K2, K3 đạt; K4, K5 không đạt.** Câu kết luận theo bảng ghi trước
+  (file 03 §8): **"UEMR có tác dụng zero-shot trên YouCook2, cả so với một vector lẫn so với cắt đều."**
+  - UEMR-Full trên R8 đạt R@1 8,65, so với 3,76 của một vector Omni / video: **+4,88 [+4,21, +5,53]**. So với cắt đều cùng số đoạn (R3,
+    cùng cột): **+3,71 [+3,04, +4,33]**.
+  - Ranh giới sự kiện giúp định vị khoảnh khắc: VCMR R6 − R3 (b) **+1,79 [+1,40, +2,19]**.
+  - Phần chưng cất không chuyển được sang YouCook2: UEMR-Lite − R0 (b) +0,31 [−0,21, +0,81] (K4); (U) − (b) trên R8 **−2,17 [−2,74, −1,59]**
+    (K5). Trên YouCook2, biến thể tốt nhất là UEMR-Omni (R8 (b), 10,82). Phương pháp chính không đổi, vì nó đã khoá trên dev.
+  - Benchmark đã được chấm **3 lần** với cùng tham số; số ở đây là lần 3, đủ kho (mục 7.2).
 - **Phương pháp chính, chọn trên dev: UEMR-Full** = (U) với β\* = 1,0 trên R8. Đoạn từ UniAV mới (R6) cộng đoạn lấp chỗ trống. Mỗi đoạn
   chấm bằng cos(câu, Omni) + cos(câu, vector UniAV).
 - **Số dev chính** (R@1 multi-positive, CI 95 %; `results/uemr_final/dev/metrics.json`, `pairs.json`):
@@ -44,7 +49,7 @@ trong video đó. Phần (2) gọi là VCMR (video corpus moment retrieval).
 |---|---|---|
 | HT-Step train | train Omni `best` (đã có từ trước) và train lại UniAV (file 01) | UniAV 5.826 video; Omni 6.993 video (`00:L27`, `01:L20`) |
 | HT-Step `val_seen` | **dev**: chọn θ, `L_min` / `L_fill`, β\*, phương pháp chính | 510 video, 2.990 câu, 930 text khác nhau (`KET_QUA_UEMR_HTSTEP.md` mục 2) |
-| YouCook2 train + val | **benchmark**: không train, không chọn; khoá protocol trước; chấm một lần | 1.790 video có annotation, 1.500 có mp4 (đếm local, `03:L143-145`) |
+| YouCook2 train + val | **benchmark**: không train, không chọn; khoá protocol trước khi chấm (chấm 3 lần, mục 7.2) | 1.790 video có annotation, 1.500 có mp4 và đọc được, 11.590 câu (`03:L238-248`) |
 
 Tách như vậy để số cuối không lạc quan. Cả hai model đều chọn checkpoint trên `val_seen`, và mọi tham số của UEMR cũng chọn trên đó, nên số
 dev chắc chắn cao hơn thật. Benchmark là bộ không model nào thấy lúc train hay lúc chọn. **[đã kiểm chứng]** Trùng YouTube ID giữa
@@ -149,13 +154,13 @@ article ngẫu nhiên làm (S) trên R8 giảm 22,58 điểm (mục 6.4, C3).
 | Rủi ro | Cách tránh / kiểm | Kết quả |
 |---|---|---|
 | Rò rỉ article (UniAV có điều kiện task; article GT là nhãn) | Adapter `uemr_htstep/uniav_htstep.py` chỉ dùng article top-1 do model đoán. Kiểm: đổi `cand` GT sang article khác thì đoạn, điểm, nhãn và vector span head ở chế độ chính không đổi | **[đã kiểm chứng]** 20 / 20 video không đổi (`uniav_best_checks.json`, `new.omni.cand_check`) |
-| Benchmark: bước giữ chỗ trong annotation giả (HanLi cần ≥ 1 annotation) có thể lọt vào đầu ra | Ô 6 đổi bước giữ chỗ rồi so | **[đã kiểm chứng]** ở local trên 3 video dev (trùng hệt lượt dev) và SMOKE 5 video: không đổi (`03:L164-166`; log SMOKE dòng 1391) |
+| Benchmark: bước giữ chỗ trong annotation giả (HanLi cần ≥ 1 annotation) có thể lọt vào đầu ra | Ô 6 đổi bước giữ chỗ rồi so | **[đã kiểm chứng]** ở local trên 3 video dev (trùng hệt lượt dev), SMOKE 5 video và lượt chính (5 video, hai lần chạy cùng GPU): không đổi (`03:L164-166`; log SMOKE dòng 1391; `03:L240-244`) |
 | Tái lập lượt trước | Tính lại R8 (b) của lượt dev 1 từ cache | **[đã kiểm chứng]** R@1 multi 57,99, strict 21,81; mảng hạng trùng hệt (`02:L118-119`) |
 | Lỗi code chấm | CHECK β = 0 cho đúng mảng hạng (b); `final_dev score` trên dữ liệu dev 1 khớp `metrics_best.json` | **[đã kiểm chứng]** OK; 12 / 12 hàng sai khác 0 (`02:L156-157`, `02:L171`) |
 | Kho giao train | So danh sách ID train thật | **[đã kiểm chứng]** dev: 0 video train; YouCook2: 0 / 0 / 0 |
 | Chọn nhiều lần trên dev | Ghi mọi cấu hình đã chấm vào `tried.jsonl` | 14 dòng: 6 cặp (`L_min`, `L_fill`), 1 lựa chọn, 6 β, 1 lựa chọn β\* |
-| Chấm benchmark nhiều lần | Protocol in sha256 và đẩy HF trước ô chấm; ô chấm kiểm sha256; không chấm lại nếu đã có `criteria.json`; `run_manifest.json` đếm lượt | Code + SMOKE: "số lượt chấm trong run_manifest: 1". Lượt thật: **chưa chạy** |
-| Đặc trưng benchmark khác đặc trưng train UniAV | Trích lại 5 video HT-Step, so với `htstep-val-seen-feats` | SMOKE: cos k768 0,99999958–0,99999976, a768 1,0 (ngưỡng 0,99) (log SMOKE dòng 2400-2430) |
+| Chấm benchmark nhiều lần | Protocol in sha256 và đẩy HF trước ô chấm; ô chấm kiểm sha256; không chấm lại nếu đã có `criteria.json`; `run_manifest.json` đếm lượt | Code + SMOKE: "số lượt chấm trong run_manifest: 1". Lượt thật: **3 lượt chấm** (mục 7.2). Cơ chế chặn chấm lại trong cùng protocol, nhưng không chặn được khi kho / câu hỏi đổi và protocol được khoá lại |
+| Đặc trưng benchmark khác đặc trưng train UniAV | Trích lại 5 video HT-Step, so với `htstep-val-seen-feats` | SMOKE: cos k768 0,99999958–0,99999976, a768 1,0 (ngưỡng 0,99) (log SMOKE dòng 2400-2430). Lượt thật bỏ CHECK này (user 2026-11-14: không tải dữ liệu HT-Step) |
 
 ## 6. Dev HT-Step (chỉ để chọn, không phải kết quả kiểm định)
 
@@ -260,26 +265,140 @@ so với 0,0530; lượt dev 1 có μ ≈ 0,60), nên β lớn mới dùng đư�
 
 ## 7. Benchmark
 
-**Chưa có.** Phần này điền sau lượt thật (`SMOKE = False`) của `notebooks/uemr/uemr_final_benchmark.ipynb`, đầu ra trên HF
-`GraceFeel/uemr-bench-yc2`.
+Lượt chính: `notebooks/uemr/uemr_final_benchmark.ipynb`, `SMOKE = False`, Colab A100-SXM4-40GB, đầu ra HF `GraceFeel/uemr-bench-yc2`
+(`yc2/results/`). Số dưới đây chép từ `Fushion/results/uemr_final/bench/yc2/score_print.txt`. File đó lại chép từ output ô 9 và từ
+`pairs.json`, do user in trên Colab ngày 2026-11-20. Các file json gốc chưa tải về repo. Nhật ký: `03:L238-274`.
 
-### 7.1 YouCook2 (train + val)
+### 7.1 YouCook2 (train + val), lượt chính
 
-| Mục | Nội dung sẽ điền | Nguồn sẽ dùng |
-|---|---|---|
-| Kiểm kê | annotation → có mp4 → có tiếng → đọc được → không trùng | ô 3, `inventory.json` |
-| Câu hỏi | số câu, số text khác nhau, % text trùng ở ≥ 2 video | ô 4 |
-| Chất lượng cắt | recall tIoU 0,3 / 0,5 / 0,7, % bỏ sót, độ phủ, K_pred so với K_GT, phân bố article HT-Step được đoán | `uniav_quality.json` |
-| Bảng chính | 7 dòng × 4 cột, multi + strict; pt so với `best` trên R0, R8 | `metrics.json` |
-| Tiêu chí K1–K6 | cận dưới CI từng tiêu chí, đạt / không | `criteria.json`, `pairs.json` |
-| Câu kết luận | đúng một dòng của bảng file 03 §8 | `criteria.json` |
+**Kiểm kê và câu hỏi** (`03:L240-248`):
+- Lọc video: 1.790 có annotation → 1.500 có mp4 → 1.500 có tiếng → 1.500 đọc được (decord) → 1.500 không trùng train / dev. Trùng YouTube ID
+  với train UniAV / train Omni / dev 510: 0 / 0 / 0.
+- **[đã kiểm chứng]** Annotation trong repo trùng bản chính thức của YouCook2 (video, đoạn, câu).
+- Đặc trưng K400 + BEATs có đủ cho 1.500 / 1.500 video, không video nào lỗi.
+- Câu hỏi: **11.590** (bỏ 4 bước không còn cửa sổ trong mp4), 11.012 text khác nhau. Chỉ 892 câu (7,7 %, tính từ bảng) có text xuất hiện ở
+  ≥ 2 video; trên dev, tỉ lệ này là 83,21 %. Vì vậy trên YouCook2, multi-positive gần với strict.
 
-Đã biết từ trước khi chạy:
-- Kho: 1.790 video có annotation (1.333 train + 457 val). Theo đếm local, 1.500 video có mp4. Số video thật trên Drive chưa xác nhận.
-- Luật không nhãn tính lại trên kho: L của R2, μ / σ của z-score. Video không có đề xuất UniAV nào thì không có đoạn R6 / R3 (`03:L178-179`).
-- Ước lượng (chưa đo): ~165.000 clip Omni ≈ 11–15 giờ A100; ô chấm cần ~25 GB RAM (`03:L153`, `03:L182`).
+**Đoạn và clip** (θ 0,402, `L_min` 5 s, `L_fill` 10 s; L của R2 tính lại trên kho: 11,34 s):
 
-**Câu kết luận (file 03 §8): (chờ benchmark)**
+| | R0 | R2 | R3 | R6 | R8 | R7 |
+|---|---|---|---|---|---|---|
+| Clip | 1.500 | 42.227 | 8.088 | 8.088 | 42.221 | 11.590 |
+| Vector / video | 1,00 | 28,15 | 5,39 | 5,39 | 28,15 | 7,73 |
+
+Omni `best` encode 105.440 clip, pt 43.721 clip, 0 lỗi, 0,245 s/clip. Không clip nào thiếu vector Omni.
+
+**Chất lượng cắt của UniAV** (chỉ mô tả, so với GT của 1.500 video):
+- Recall bước GT ở tIoU 0,3 / 0,5 / 0,7: **38,46 / 25,80 / 14,37** (dev: 43,58 / 33,04 / 21,57). 61,54 % bước bị bỏ sót (tIoU < 0,3).
+- Độ phủ thời lượng video: R6 27,68 %, R8 98,75 %.
+- Số đoạn R6: 5,39 / video, trong khi GT có 7,73 bước / video. Không video nào thiếu đoạn R6.
+- Article HT-Step được đoán: 266 article khác nhau; nhiều nhất là "Make Asian Salmon Noodles" (66 video), "Make Potstickers (Guo Tie)" (39),
+  "Cook Rosti" (37), "Make Orange Chicken" (35).
+
+**Bảng chính, multi-positive.** Ô ghi R@1 / R@5 / VCMR R@1. VCMR của R1 là "–" vì không có đoạn. R0 có VCMR 0,02 vì đoạn cả video hiếm
+khi đạt tIoU ≥ 0,5 với một bước.
+
+| Dòng | (b) UEMR-Omni | (S) UEMR-Lite | (U) β = 1, UEMR-Full | C1 UEMR-Hybrid |
+|---|---|---|---|---|
+| R0 | 3,76 / 12,75 / 0,02 | 2,24 / 8,40 / 0,02 | 3,45 / 11,83 / 0,02 | |
+| R1 | 3,93 / 13,19 / – | 2,43 / 9,67 / – | 3,44 / 12,33 / – | |
+| R2 | 10,67 / 29,40 / 3,28 | 3,96 / 14,58 / 0,79 | 8,16 / 24,81 / 2,41 | |
+| R3 | 5,84 / 17,77 / 1,51 | 3,09 / 11,62 / 0,72 | 4,94 / 16,57 / 1,40 | |
+| R6 | 7,03 / 19,33 / 3,30 | 3,64 / 12,94 / 1,50 | 6,17 / 18,11 / 2,97 | |
+| **R8** | **10,82 / 29,46 / 3,56** | 4,07 / 14,86 / 1,10 | **8,65 / 24,80 / 2,99** | 7,13 / 20,17 / 2,83 |
+| R7 (GT, trần) | 14,46 / 35,36 / 13,30 | 5,19 / 18,57 / 4,39 | 11,22 / 30,56 / 10,28 | |
+
+Omni pt (adapter gốc, không LoRA HT-Step), cột (b): R0 3,76 / 12,29 / 0,02; R8 10,85 / 29,11 / 4,42.
+
+**Tiêu chí ghi trước** (file 03 §8; R@1 multi; đạt khi cận dưới CI > 0):
+
+| # | Cặp | A − B | CI 95 % | Kết quả |
+|---|---|---|---|---|
+| K1 | UEMR (U) R8 − R0 (b) | +4,88 | [+4,21, +5,53] | **đạt** |
+| K2 | UEMR (U) R8 − R3 (U) | +3,71 | [+3,04, +4,33] | **đạt** |
+| K3 | VCMR R6 (b) − R3 (b) | +1,79 | [+1,40, +2,19] | **đạt** |
+| K4 | UEMR-Lite (S) R8 − R0 (b) | +0,31 | [−0,21, +0,81] | không đạt |
+| K5 | (U) − (b) trên R8 | −2,17 | [−2,74, −1,59] | không đạt (âm có ý nghĩa) |
+| K6 | UEMR R8 − R2 (U) | +0,48 | [−0,01, +1,00] | chỉ báo |
+| K6 | C1 R8 − R6 (b) | +0,09 | [−0,25, +0,42] | chỉ báo |
+| K6 | R7 − UEMR R8 | +2,57 | [+2,01, +3,17] | chỉ báo |
+| K6 | pt − `best`, R0 (b) | 0,00 | [−0,47, +0,47] | chỉ báo |
+| K6 | pt − `best`, R8 (b) | +0,03 | [−0,75, +0,79] | chỉ báo |
+
+**Các cặp còn lại, đặt cạnh dev** (R@1 multi, cột (b) trừ khi ghi khác; dev từ mục 6.2, chỉ để đối chiếu chiều, không so độ lớn):
+
+| Cặp | Dev HT-Step | YouCook2 | CI YouCook2 chứa 0? |
+|---|---|---|---|
+| R8 − R0 | +10,60 [+7,24, +14,08] | +7,06 [+6,35, +7,75] | không |
+| R6 − R0 | +8,49 [+4,90, +11,90] | +3,27 [+2,64, +3,91] | không |
+| R8 − R3 | +6,22 [+3,74, +8,73] | +4,98 [+4,28, +5,71] | không |
+| R6 − R3 | +4,11 [+1,19, +6,91] | +1,19 [+0,59, +1,74] | không |
+| R8 − R2 | +1,77 [−0,53, +4,02] | +0,15 [−0,45, +0,73] | **có** |
+| R6 − R1 | −0,64 [−3,40, +2,24] | +3,10 [+2,58, +3,69] | không |
+| R7 − R8 | +5,45 [+2,75, +7,95] | +3,64 [+2,88, +4,47] | không |
+| (U) − (b) trên R8 | +3,75 [+1,53, +5,98] | −2,17 [−2,74, −1,59] | không (âm) |
+| (S) R8 − (b) R0 | +9,57 [+6,13, +13,08] | +0,31 [−0,21, +0,81] | **có** |
+| C1 R8 − (b) R6 | +1,40 [−0,78, +3,70] | +0,09 [−0,25, +0,42] | **có** |
+| VCMR R6 − R3 | +20,07 [+17,55, +22,59] | +1,79 [+1,40, +2,19] | không |
+
+**Strict (phụ lục).** R@1 / R@5 / VCMR R@1, chỉ video gốc của câu là đúng:
+
+| Dòng | (b) | (S) | (U) β = 1 | C1 |
+|---|---|---|---|---|
+| R0 | 3,39 / 11,67 / 0,02 | 2,01 / 7,65 / 0,02 | 3,23 / 10,79 / 0,02 | |
+| R1 | 3,65 / 12,03 / – | 2,22 / 8,58 / – | 3,22 / 11,03 / – | |
+| R2 | 10,29 / 28,03 / 3,14 | 3,68 / 13,49 / 0,73 | 7,83 / 23,23 / 2,31 | |
+| R3 | 5,44 / 16,49 / 1,35 | 2,80 / 10,56 / 0,66 | 4,68 / 15,15 / 1,29 | |
+| R6 | 6,81 / 18,15 / 3,18 | 3,33 / 11,86 / 1,38 | 5,89 / 16,82 / 2,80 | |
+| R8 | 10,63 / 28,21 / 3,50 | 3,81 / 13,76 / 1,05 | 8,27 / 23,31 / 2,84 | 6,87 / 18,99 / 2,71 |
+| R7 | 13,69 / 33,49 / 12,55 | 4,92 / 16,86 / 4,16 | 10,65 / 28,72 / 9,71 | |
+
+Cặp strict: K1 +4,87 [+4,23, +5,50]; K2 +3,59 [+2,93, +4,19]; K3 +1,82 [+1,43, +2,21]; K4 +0,41 [−0,10, +0,96]; K5 −2,36 [−2,93, −1,79];
+R8 − R2 (b) +0,34 [−0,27, +0,94]; R8 − R0 (b) +7,24 [+6,57, +7,93]. Mọi cặp strict cho cùng kết luận (CI có chứa 0 hay không) với multi.
+
+**Đọc bảng:**
+- **[đã kiểm chứng]** Cắt theo sự kiện hơn rõ một vector / video và hơn cắt đều cùng số đoạn, cùng chiều với dev: R8 − R0 +7,06, R8 − R3
+  +4,98, R6 − R3 +1,19.
+- **[đã kiểm chứng]** Như trên dev, R8 chưa hơn R2 (cắt đều, cùng số clip): +0,15 [−0,45, +0,73]. Trên R@1, lợi ích của R8 so với R0 chưa tách
+  được khỏi việc có nhiều clip hơn.
+- **[đã kiểm chứng]** Ranh giới UniAV giúp định vị khoảnh khắc (VCMR R6 − R3 +1,79), nhưng VCMR tuyệt đối vẫn thấp: R6 (b) 3,30 so với đoạn GT
+  13,30. Điều này khớp với recall tIoU 0,5 chỉ 25,80.
+- **[đã kiểm chứng]** Khác dev, R6 hơn R1 (trung bình các vector R6 thành 1 vector): +3,10. Giữ nhiều vector có lợi hơn gộp thành một.
+- **[đã kiểm chứng]** Vector chưng cất `h_i` yếu hẳn trên YouCook2:
+  - Trên R8, (S) chỉ đạt 4,07 so với 10,82 của (b), tức 38 % (tính từ bảng). Trên dev, hai cột gần bằng nhau: 58,56 so với 59,60.
+  - Cộng (S) vào (b) làm R@1 giảm ở mọi dòng. (U) − (b) tính từ bảng: R0 −0,31, R1 −0,49, R2 −2,51, R3 −0,90, R6 −0,86, R8 −2,17 (có CI),
+    R7 −3,24. Trên dev, hiệu này dương ở mọi dòng.
+- **[giả thuyết]** Lý do (S) yếu: UniAV phải đoán article HT-Step cho video YouCook2 (266 article khác nhau, nhiều video bị gán cùng một
+  article), mà `h_i` rất nhạy với article (C3 trên dev: −22,58 khi article sai). Câu hỏi YouCook2 cũng khác dạng câu lúc train. Chưa đo
+  tách hai nguyên nhân này.
+- **[đã kiểm chứng]** Adapter `best` (LoRA HT-Step) và pt (gốc) không khác nhau trên YouCook2: 0,00 trên R0, +0,03 trên R8. LoRA HT-Step
+  không giúp, cũng không làm hại, khi chuyển sang miền này.
+- R7 − R8 (b) +3,64: cắt tốt hơn vẫn còn chỗ để tăng R@1.
+- Không so trực tiếp số tuyệt đối giữa YouCook2 và dev: kho khác cỡ (1.500 so với 510 video), dạng câu khác, tỉ lệ text trùng khác.
+
+**Câu kết luận (file 03 §8; K1 và K2 đạt):** UEMR có tác dụng zero-shot trên YouCook2, cả so với một vector lẫn so với cắt đều.
+
+Theo các câu viết sẵn của §8: K3 đạt nên viết được "Ranh giới sự kiện giúp định vị đúng khoảnh khắc". K4 và K5 không đạt nên **không** viết
+"UEMR-Lite vẫn hơn một vector Omni" hay "Vector chưng cất bổ sung được cho Omni".
+
+Phương pháp chính UEMR-Full khoá trên dev. Trên YouCook2 nó thua UEMR-Omni (−2,17). Đổi sang UEMR-Omni sau khi đã thấy số benchmark là
+chọn trên benchmark, nên báo cáo giữ UEMR-Full làm phương pháp chính và ghi kết quả này ra.
+
+### 7.2 Các lượt chấm benchmark (minh bạch)
+
+Plan yêu cầu chấm một lần. Thực tế có 3 lượt, đều cùng tham số của `configs/uemr_final.json` (sha256 `c9840ffb…`). `run_manifest.json`
+trên HF đếm 3 lượt.
+
+| Lượt | Ngày | Kho / câu | Protocol | Kết quả | Dùng? |
+|---|---|---|---|---|---|
+| 1 | 2026-11-15 | 635 video / 11.590 câu (câu của cả 1.500 video, ~57 % không có video gốc trong kho) | `ed366b9b…` | lỗi lệch câu hỏi (MedR = 636 = N + 1 ở mọi dòng) | không (`03:L201-206`) |
+| 2 | 2026-11-15 | 635 / 1.500 video (trích đặc trưng dừng giữa chừng, chọn theo thứ tự tên ID), 4.967 câu | `8b00211b…` | K1 +7,45 [+6,12, +8,79], K2 +4,77, K3 +2,60, K4 +1,21 [+0,08, +2,37] đạt; K5 −3,14 không đạt | chỉ tham chiếu (`03:L224-236`) |
+| **3** | trước 2026-11-20 | **1.500 video / 11.590 câu** | **`1c2ea146…`** | K1–K3 đạt; K4, K5 không đạt | **kết quả chính** (`03:L238-274`) |
+
+- Lượt 2 là phương án B, user chọn ngày 2026-11-15 vì phải nộp báo cáo trong ngày.
+- Lượt 3 được user chọn làm kết quả chính ngày 2026-11-20 (hướng a): đây là kho đúng của plan, và không còn giới hạn "635 / 1.500".
+- Số của lượt 1 và lượt 2 đã được thấy trước lượt 3.
+- Điểm khác duy nhất về kết luận giữa lượt 2 và lượt 3 là K4. Ở lượt 2, K4 đạt sát ngưỡng (cận dưới +0,08). Trên đủ kho, K4 không còn đạt.
 
 ## 8. Chi phí
 
@@ -296,7 +415,9 @@ Phía video, trên kho dev (`results/uemr_final/dev/cost.json`; tốc độ từ
   Ví dụ: 16.939 × 3.584 × 2 = 121,4 MB.
 - Thời gian Omni = clip / video × 0,24 s/clip (Omni chạy 0,231–0,246 s/clip trên A100).
 - Mọi biến thể đều cần thêm: UniAV forward + span head 0,9–1,0 s/video (CPU local), và trích đặc trưng K400 + BEATs.
-- Tốc độ trích đặc trưng **chưa đo**. Lượt SMOKE in 6,6 video-s/s trên 5 video, tính cả nạp model, nên chưa đủ để ước lượng.
+- Tốc độ trích đặc trưng **chưa đo** đủ tin. Lượt SMOKE in 6,6 video-s/s trên 5 video, tính cả nạp model, nên chưa đủ để ước lượng.
+- Trên YouCook2 (lượt chính, A100): Omni 0,245 s/clip; R8 có 28,15 clip / video, tức ≈ 6,9 s Omni / video cho UEMR-Omni và UEMR-Full
+  (tính từ bảng).
 - Phía câu hỏi, mọi biến thể đều chạy Omni `encode_text` một lần mỗi câu.
 
 ## 9. Ví dụ định tính
@@ -320,24 +441,33 @@ Viết đúng mức của file 00 §7, không mạnh hơn.
    task. Từ đó có UEMR-Lite (không chạy Omni 7B phía video) và UEMR-Full.
    - Kiến trúc span head và loss chưng cất là của code nhóm (HanLi). Đóng góp nằm ở việc dùng chính Omni truy hồi làm thầy, tích hợp vào
      truy hồi và đánh giá. Không claim distillation là mới.
-   - Chưa viết "có hiệu quả": điều kiện là K4 hoặc K5 đạt trên ít nhất một benchmark, mà benchmark chưa chạy.
+   - **Không viết "có hiệu quả" ngoài miền HT-Step.** Điều kiện là K4 hoặc K5 đạt trên ít nhất một benchmark. Trên YouCook2, cả hai đều
+     không đạt (K4 +0,31 [−0,21, +0,81]; K5 −2,17 [−2,74, −1,59]). Lợi ích của vector chưng cất chỉ thấy trên dev HT-Step, nơi mọi thứ
+     được chọn.
 3. **Giao thức đánh giá:** suy luận không rò rỉ article cho bộ định vị có điều kiện task, chấm multi-positive, dev và benchmark tách bạch,
    zero-shot.
-4. **Nghiên cứu có kiểm soát** trên dev (cách cắt, cột; mục 6) và **đánh giá zero-shot** trên benchmark (mục 7, chờ chạy).
+4. **Nghiên cứu có kiểm soát** trên dev (cách cắt, cột; mục 6) và **đánh giá zero-shot** trên YouCook2 (mục 7): chỉ mục theo sự kiện có tác
+   dụng zero-shot (K1, K2, K3 đạt); vector chưng cất thì không (K4, K5 không đạt).
 
 ## 11. Hạn chế
 
 - **Số dev lạc quan.** Checkpoint của cả UniAV và Omni `best` đều chọn trên `val_seen`, và θ, `L_min` / `L_fill`, β\* cũng vậy. Kết luận chỉ
-  được viết từ benchmark, mà benchmark chưa chạy.
-- **Trên dev, R8 chưa hơn R2 có ý nghĩa** (+1,77 [−0,53, +4,02]). Lợi ích của ranh giới UniAV cho R@1 chưa tách khỏi lợi ích của việc có
-  nhiều clip. Ranh giới chỉ giúp rõ ở VCMR.
+  viết từ benchmark (mục 7). Trên YouCook2, phần thắng nhờ (S) trên dev biến mất (K4, K5).
+- **Benchmark chấm 3 lần** thay vì 1 (mục 7.2). Tham số không đổi giữa các lượt, nhưng số của hai lượt đầu đã được thấy trước lượt chính.
+  Lượt chính được chọn vì đúng kho của plan.
+- **Phương pháp chính không phải biến thể tốt nhất trên benchmark.** UEMR-Full (khoá trên dev) thua UEMR-Omni trên YouCook2 2,17 điểm R@1.
+- **R8 chưa hơn R2 có ý nghĩa, trên cả dev** (+1,77 [−0,53, +4,02]) **lẫn YouCook2** (+0,15 [−0,45, +0,73]). Lợi ích của ranh giới UniAV cho
+  R@1 chưa tách khỏi lợi ích của việc có nhiều clip. Ranh giới chỉ giúp rõ ở VCMR.
+- **Chất lượng cắt trên YouCook2 thấp:** 61,54 % bước bị bỏ sót ở tIoU 0,3, R6 chỉ phủ 27,68 % thời lượng, VCMR tuyệt đối thấp (R6 (b)
+  3,30 so với đoạn GT 13,30).
 - **β\* = 1,0 ở biên trên của lưới.** Không biết β lớn hơn có tốt hơn trên dev không.
 - **UniAV học trên ít video hơn Omni** (5.826 so với 6.993). Vector thầy thiếu cho 2.581 / 36.026 đoạn train (7,16 %). Có 395 video train có
   đặc trưng nhưng không có thầy (`01:L205`).
 - **Article:**
   - UniAV có bảng article đóng của HT-Step. Trên benchmark, article đoán là task HT-Step gần nhất.
   - Lúc train UniAV luôn được cho article GT, lúc dùng phải đoán: mAP giảm từ 30,31 xuống 20,14 (mục 4). Chưa thử train với article đoán.
-  - C3 cho thấy `h_i` nhạy với article (−22,58 khi article sai), nên article đoán sai trên miền khác có thể làm (S) yếu đi. **[giả thuyết]**
+  - C3 cho thấy `h_i` nhạy với article (−22,58 khi article sai), nên article đoán sai trên miền khác có thể làm (S) yếu đi. Trên YouCook2,
+    (S) đúng là yếu hẳn (mục 7.1), nhưng nguyên nhân là article hay dạng câu thì chưa đo. **[giả thuyết]**
 - **Dạng câu hỏi:** `best` học trên dạng câu `"<activity>: <headline>"`; câu benchmark là câu mô tả tự do của YouCook2.
 - **Dữ liệu pretrain của Omni gốc** (InternVid, InternVid-FLT, Panda-70M, PVD) có thể trùng video benchmark (cùng nguồn YouTube), không kiểm
   hết được.
@@ -347,7 +477,10 @@ Viết đúng mức của file 00 §7, không mạnh hơn.
 - **Protocol benchmark không commit git trước khi chấm** (plan yêu cầu commit). Thay bằng in sha256 và đẩy HF trước ô chấm; lịch sử commit
   trên HF là bằng chứng thứ tự thời gian (`03:L173-175`).
 - **Lệch kế hoạch khác:** chấm dev và khoá config chạy ở local thay vì trong notebook (`02:L153-154`). Kho benchmark đổi từ split validation
-  sang train + val (`03:L139-142`).
+  sang train + val (`03:L139-142`). Lượt benchmark thật bỏ CHECK tái lập đặc trưng trên video HT-Step (user 2026-11-14), chỉ còn bằng
+  chứng của lượt SMOKE.
+- **File kết quả benchmark gốc** (`metrics.json`, `pairs.json`, `criteria.json`, `benchmark_protocol.json`) chỉ nằm trên HF, chưa có trong
+  repo. Số trong báo cáo chép từ output Colab (`results/uemr_final/bench/yc2/score_print.txt`).
 - **Miền:** UniAV và `best` chỉ học nấu ăn. Nếu sau này thêm bộ benchmark khác miền, đây là hạn chế chính.
 
 ## 12. Tái lập
@@ -362,7 +495,9 @@ Viết đúng mức của file 00 §7, không mạnh hơn.
 | `143e708`, `1cb2031` | `final_dev` (các dòng, chọn), notebook encode dev |
 | `2d6f771` | chấm dev, khoá `configs/uemr_final.json` |
 | `c7e020e`, `3cbd0a7` | `final_bench`, notebook benchmark (`FUSHION_REF = c7e020e`) |
-| `91342d8` | dọn repo (code hiện tại) |
+| `91342d8` | dọn repo |
+| `1b714ad`, `9c8f76e`, `54c55d6` | notebook benchmark: ô 5b (kho = video có đặc trưng), `hf_retry`, CHECK bước giữ chỗ cùng GPU |
+| `4855bf8`, `fed5d76` | kết quả benchmark (`results/uemr_final/bench/yc2/score_print.txt`), Nhật ký file 03 |
 
 Code khác: HanLi-Retriever `77fc4fa` (không sửa); Omni-fix `ab772eb` (loader đọc record `clip`, qua `OMNI_QWENVL_DIR`).
 
@@ -379,7 +514,9 @@ Code khác: HanLi-Retriever `77fc4fa` (không sửa); Omni-fix `ab772eb` (loader
 | Cache dev 1 `segments.npz` / `text.npz` | `16636ad17b6990b3…` / `4c8a1c8f88b02b83…` | HF `GraceFeel/encode_omni`, `htstep_uemr/a4ca43db/` |
 | Clip mới của dev (36.119) | — | HF `GraceFeel/encode_omni`, `uemr_final/dev/best/clips/` |
 | Config cuối | `c9840ffbc964a4b0ed70baee157213adaaa6526178316c80a8435e7d2fcdbde3` | `configs/uemr_final.json` |
-| Protocol benchmark | (chờ benchmark) | `configs/benchmark_protocol.json` |
+| Protocol benchmark (lượt chính) | `1c2ea14654e74d9c8a7d76163f1ed914ad0be62a1466f2f5569530460f3ec9a8` | HF `GraceFeel/uemr-bench-yc2`, `yc2/results/benchmark_protocol.json` |
+| Kho / câu hỏi YouCook2 | `82d2301bd53f1463…` / `3131672b1b23f4d8…` | như trên, `inventory.json` |
+| Đầu ra UniAV trên YouCook2 (`uniav_raw.jsonl`) | `8ad2b2db39dcaed495e25f940ab903781df6e62c8f9e384830be872cc35b27f3` | như trên |
 
 **Bảng nào từ đâu:**
 
@@ -390,7 +527,7 @@ Code khác: HanLi-Retriever `77fc4fa` (không sửa); Omni-fix `ab772eb` (loader
 | 4, bảng UniAV | `run_uniav proposals / check / omni` + `uemr_htstep.uniav_best_checks` (local) | `results/uemr_final/uniav_best_checks.json` |
 | 6.1 | `final_dev rows / select` (local) | `results/uemr_final/dev/segments/`, `tried.jsonl` |
 | 6.1–6.4, 8 | `uemr_final_dev.ipynb` (encode) + `final_dev score` (local) | `results/uemr_final/dev/{metrics,pairs,groups,cost}.json`, `ranks_*.json` |
-| 7 | `uemr_final_benchmark.ipynb` ô 3–10 | (chờ) `results/uemr_final/bench/yc2/` |
+| 7 | `uemr_final_benchmark.ipynb` ô 3–10 (lượt chính) + ô Colab in `pairs.json` | `results/uemr_final/bench/yc2/score_print.txt`; gốc trên HF `GraceFeel/uemr-bench-yc2` |
 
 Vector `h_i` của dev chỉ có ở máy local (`D:/Học/KL/output/uemr_chot/dev/student/`), chưa đẩy HF. Muốn tái lập cột (S) / (U) của dev mà
 không có máy này thì phải chạy lại `run_uniav student`.

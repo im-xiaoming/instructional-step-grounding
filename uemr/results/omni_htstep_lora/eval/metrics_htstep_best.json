@@ -1,0 +1,33 @@
+{
+ "tag": "best",
+ "adapter": "/content/drive/MyDrive/omniretriever/htstep_lora/lora_bs32/eval/adapter_best",
+ "manifest": "/content/htstep_clips/meta/val_omni_htstep.jsonl",
+ "manifest_sha256": "adc2b9a10d214d9180c1eb1261673741ce4a171c2b635f7841af14492470d6c5",
+ "t2v": {
+  "R@1": 14.448,
+  "R@5": 43.144,
+  "R@10": 58.696,
+  "NDCG@10": 34.183,
+  "MRR": 28.17,
+  "median_rank": 7.0,
+  "R@1_multi": 55.017
+ },
+ "v2t": {
+  "R@1": 40.167,
+  "R@5": 53.846,
+  "R@10": 65.05,
+  "NDCG@10": 50.634,
+  "MRR": 47.535,
+  "median_rank": 4.0,
+  "R@1_multi": 40.167
+ },
+ "n": 2990,
+ "failed": 0,
+ "seconds": 1287.8,
+ "vram_gb": {
+  "after_load": 18.35,
+  "eval_peak_allocated": 18.65,
+  "eval_peak_reserved": 18.93
+ },
+ "failed_ids": []
+}

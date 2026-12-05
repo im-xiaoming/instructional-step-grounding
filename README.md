@@ -104,5 +104,6 @@ Environment: `uemr/requirements.txt` (not the one above). Run order and where ea
   at pinned commits.
 - `notebooks/omni/`: OmniRetriever-HT (LoRA on HT-Step): clip precut and training; they clone Omni-fix branch `htstep_lora`.
 - `notebooks/gop_y/`: reviewer runs of the paper (modality / multi-task ablation, recipe, feature cost).
+- Source file of every table in the report: `docs/NGUON_SO_LIEU.md`.
 - Notebooks with outputs (the runs cited in the report) and their PDF logs are kept locally in `notebooks_ket_qua/`,
   not in git.
