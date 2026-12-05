@@ -99,9 +99,10 @@ OmniRetriever-HT, MaxSim retrieval), copied from Fushion `htstep` @ `1ff7a5c`. R
 Environment: `uemr/requirements.txt` (not the one above). Run order and where each number comes from:
 `uemr/docs/uemr_chot/HUONG_DAN_CHAY.md`, `uemr/docs/uemr_chot/CODE_O_DAU.md`.
 
-- `uemr/notebooks/uemr/`: Colab notebooks (teacher vectors, grounding model training, dev encoding, YouCook2 benchmark).
+- `notebooks/uemr/`: Colab notebooks of UEMR (teacher vectors, grounding model training, dev encoding, YouCook2 benchmark).
   They clone Fushion, HanLi-Retriever `77fc4fa` (grounding model (a)) and Omni-Retriever-Custom `htstep_lora` @ `ab772eb`
   at pinned commits.
-- `notebooks/`: reviewer runs of the paper (modality / multi-task ablation, recipe, feature cost).
+- `notebooks/omni/`: OmniRetriever-HT (LoRA on HT-Step): clip precut and training; they clone Omni-fix branch `htstep_lora`.
+- `notebooks/gop_y/`: reviewer runs of the paper (modality / multi-task ablation, recipe, feature cost).
 - Notebooks with outputs (the runs cited in the report) and their PDF logs are kept locally in `notebooks_ket_qua/`,
   not in git.
