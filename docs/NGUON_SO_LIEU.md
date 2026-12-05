@@ -36,6 +36,9 @@ cột 3. "Đủ" = mọi số có trong nguồn, hoặc là hiệu / tổng tín
 
 ## Chưa có file nguồn
 
+Tạo lại được mà không train: `notebooks/gop_y/bo_sung_nguon.ipynb` (phần B: 83,21 %; phần C: mục 7.5.3; phần A: Bảng C.4, có mốc 69,52).
+Các số còn lại của Phụ lục C cần checkpoint run14 hoặc checkpoint (d), hiện không có.
+
 - **Mục 7.5.3, phân tích recipe trên YouCook2** (1.500 / 1.500 video trùng, hiệu −2,94 / −1,98 / −1,61): không có `recipe_yc2.json` trên máy lẫn trên HF
   `GraceFeel/uemr-bench-yc2` (đã kiểm 2026-12-05). Code: `uemr/uemr_htstep/recipe_yc2.py`. Đầu ra ở `/content/recipe_yc2/` của lượt Colab ngày 2026-11-23.
 - **83,21 % câu val có câu chữ xuất hiện ở ≥ 2 video** (3.3, 5.x, 7.x): chỉ có trong `docs/KET_QUA_UEMR.md`, không có file đầu ra của script.
